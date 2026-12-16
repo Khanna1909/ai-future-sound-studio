@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7fb">
+<meta name="description" content="Бесплатная учебная студия AI Future Lab. Создавайте звуковые эффекты, скачивайте WAV и проверяйте звук видео прямо в браузере.">
+<title>Студия звука · AI Future Lab</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/icons.js"></script><script defer src="catalog.js"></script><script defer src="assets/fflate.js"></script>
+<script defer src="studio.js"></script><script defer src="analysis.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a href="#studio" class="brand"><img src="assets/mark.svg" width="36" height="36" alt="">AI Future Lab</a>
+<nav><a href="#studio"><i data-i="AudioLines"></i>Генератор</a><a href="#library"><i data-i="Library"></i>Библиотека</a><a href="#analysis"><i data-i="ChartNoAxesColumn"></i>Анализ</a></nav>
+<div class="tools"><a class="saves" href="#saved" aria-label="Избранное"><i data-i="Heart"></i><span>Избранное</span><b id="total">0</b></a><button class="icon" id="help" aria-label="Как пользоваться" title="Как пользоваться"><i data-i="CircleHelp"></i></button></div>
+</div></header>
+<main class="wrap">
+<section id="studio" class="view">
+<div class="intro"><h1>Студия звука</h1><p>Создавайте эффекты для видео, уроков и приложений.</p></div>
+<div class="desk">
+<form id="generator" class="panel">
+<div class="line"><label for="prompt">Описание звука</label><button type="button" class="textbutton" id="surprise"><i data-i="Shuffle"></i>Случайный</button></div>
+<div class="input"><textarea id="prompt" rows="2" maxlength="160" placeholder="Например, шум волн на песчаном пляже">Мягкий переход для смены кадра</textarea><small id="length"></small></div>
+<div class="samples"><button type="button" data-example="592"><i data-i="CloudRain"></i>Дождь</button><button type="button" data-example="465"><i data-i="Wind"></i>Переход</button><button type="button" data-example="607"><i data-i="Sparkles"></i>Магия</button><button type="button" data-example="152"><i data-i="Keyboard"></i>Клавиши</button></div>
+<div class="line duration"><label for="duration">Длительность</label><label class="auto"><input type="checkbox" id="auto" checked>Авто</label><div class="seconds"><input id="seconds" min=".1" max="30" step=".01" type="number" value="0.39" aria-label="Длительность в секундах">с</div></div>
+<input id="duration" type="range" min="0" max="1000" value="100" aria-label="Длительность">
+<div class="line extras"><label for="style">Характер</label><label>Варианты</label></div>
+<div class="line selectrow"><div class="select"><i data-i="SlidersHorizontal"></i><select id="style"><option>Естественный</option><option>Мягкий</option><option>Яркий</option><option>Глубокий</option><option>Эхо</option><option>Реверс</option></select><i data-i="ChevronDown"></i></div><div id="count" class="segmented" role="group" aria-label="Сколько вариантов"><button type="button">1</button><button type="button">2</button><button class="chosen" type="button">3</button></div></div>
+<button class="primary" id="create"><i data-i="Sparkles"></i>Создать звук</button>
+</form>
+<div class="player panel">
+<div class="art"><canvas id="silk" aria-hidden="true"></canvas>
+<div class="playerhead"><span><i data-i="Headphones"></i>Предпрослушивание</span><button class="heart icon" id="like" aria-label="Добавить в избранное"><i data-i="Heart"></i></button></div>
+<div class="track"><h2 id="title">Мягкий переход</h2><div id="trackmeta"></div></div>
+<div class="transport"><button class="play mainplay" id="play" aria-label="Воспроизвести"><i data-i="Play"></i></button><div class="timeline"><button id="scrub" aria-label="Перемотать"><span id="wave" aria-hidden="true"></span></button><div class="times"><span id="cur">0:00,00</span><span id="end"></span></div></div><button class="icon" id="loop" aria-label="Повторять" title="Повторять"><i data-i="Repeat"></i></button></div>
+</div>
+<div class="bottom"><div class="takes" id="takes"></div><div class="downloads"><button id="export"><i data-i="Download"></i>Скачать WAV</button><button id="options" aria-label="Варианты скачивания" aria-expanded="false"><i data-i="ChevronDown"></i></button><div class="popup" id="menu" hidden><button id="zip">Все варианты в ZIP</button><button id="source">Исходный MP3</button></div></div></div>
+</div></div>
+<p id="message" role="status" hidden></p>
+<div class="line sectionhead"><h2>Популярные звуки</h2><a href="#library">Вся библиотека<i data-i="ArrowRight"></i></a></div>
+<div class="rows" id="popular"></div>
+</section>
+<section class="view" id="library" hidden>
+<div class="intro"><h1 id="librarytitle">Библиотека</h1><p id="libcaption"></p></div>
+<div class="browse"><div class="input search"><i data-i="Search"></i><input id="search" type="search" aria-label="Поиск звука" placeholder="Название, описание или тег"></div><select id="sort" aria-label="Сортировка"><option>Рекомендуемые</option><option>Сначала короткие</option><option>Сначала длинные</option><option>По алфавиту</option></select></div>
+<div id="filters"></div><div class="line resulthead"><b id="matches"></b><span>Выберите звук, чтобы изменить его</span></div>
+<div id="results" class="rows"></div><div id="pages"></div>
+</section>
+<section class="view" id="analysis" hidden>
+<div class="intro"><h1>Анализ записи</h1><p>Проверьте громкость, найдите перегрузки и узнайте, что звучит в кадре.</p></div>
+<div id="drop"><div><div class="dropicon"><i data-i="AudioWaveform"></i></div><h2>Перетащите аудио или видео</h2><p>MP3, WAV, M4A, MP4, WebM и другие форматы браузера<br>До 150 МБ и 5 минут</p><button class="primary" id="choose"><i data-i="Upload"></i>Выбрать файл</button><button class="textbutton" id="sample">Попробовать на примере</button></div></div>
+<input id="file" type="file" hidden accept="audio/*,video/*,.m4a,.wav,.mp3,.mp4,.webm,.mov">
+<div id="report" hidden><div class="line reporthead"><h2 id="filename"></h2><button class="textbutton" id="clear"><i data-i="X"></i>Закрыть</button></div><video id="media" controls playsinline></video><div id="meters"></div><div id="advice"></div>
+<div class="line sectionhead"><h2>События записи</h2><button class="textbutton" id="saveReport" hidden><i data-i="Download"></i>Скачать отчёт</button></div>
+<p id="loading" role="status"></p><div id="moments"></div></div>
+<div class="privacy"><i data-i="ShieldCheck"></i><span>Файл обрабатывается на вашем устройстве. Для распознавания звуков браузер загрузит модель YAMNet и её компоненты, около 27 МБ. Распознавание может ошибаться.</span></div>
+</section>
+</main>
+<footer class="wrap"><span>AI Future Lab <span class="sep">/</span> Khanna&amp;Elmira</span><button id="about">О студии и лицензиях</button></footer>
+<dialog id="info"><div class="line"><h2>Как пользоваться</h2><button class="icon" id="close" aria-label="Закрыть"><i data-i="X"></i></button></div>
+<h3>Создайте звук</h3><p>Напишите «дождь по крыше» или «воздушный переход». Поиск по словам подберёт основу из 922 звуков Earshot. Длительность задаётся ползунком или числом. В режиме «Авто» сохраняется длина исходника.</p>
+<p>Выберите характер и число вариантов. Браузер изменит скорость, окраску и огибающую звука. Если сильно удлинить эффект, услышите повторы. Варианты можно послушать и скачать по отдельности или вместе.</p>
+<h3>Соберите подборку</h3><p>Нажмите на название в библиотеке для редактирования, на треугольник для прослушивания, на сердце для сохранения исходника в этом браузере. Готовые варианты сохраняйте кнопкой «Скачать WAV».</p>
+<h3>Разберите запись</h3><p>Откройте раздел «Анализ» и выберите файл. Нажмите на таймкод, чтобы услышать фрагмент. Файлы и отчёты не отправляются на сервер. Распознавание событий не расшифровывает речь.</p>
+<h3>О проекте</h3><p>Учебный проект AI Future Lab. Библиотека создана с помощью <a href="https://github.com/Leonxlnx/earshot" target="_blank" rel="noopener">Earshot</a> Леона Лина. Это независимая адаптация. Браузер обрабатывает подготовленные MP3 и экспортирует WAV. <a href="https://github.com/Khanna1909/ai-future-sound-studio#readme" target="_blank" rel="noopener">Источники и лицензии</a></p></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
