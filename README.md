@@ -9,7 +9,7 @@
 1. Введите «дождь по крыше» или «мягкий переход». Поиск по ключевым словам выберет основу из 922 звуков Earshot. В библиотеке можно выбрать исходник вручную.
 2. Установите длительность, выберите характер и нажмите «Создать звук». Сравните варианты в плеере. При удлинении могут появиться повторы.
 3. Скачайте WAV или архив вариантов. В избранном хранятся ссылки на исходные звуки в этом браузере.
-4. В разделе «Анализ» откройте пример или свой файл. Нажмите на время события, чтобы проверить результат, и скачайте текстовый отчёт.
+4. В разделе «Анализ» откройте пример или свой файл. В примере прозвучат лай собаки, крик петуха и велосипедный звонок. Нажмите на время события, чтобы проверить результат, и скачайте текстовый отчёт.
 
 ## Как это работает
 
@@ -24,7 +24,7 @@
 Независимый образовательный проект AI Future Lab. Автор оригинального Earshot не участвует в разработке сайта.
 
 - [Earshot 1.0.0](https://github.com/Leonxlnx/earshot/tree/7a7f7c5c70d4a763a1eca4b3666af7c77e313f97) · Leon Lin · [MIT](licenses/earshot.txt). Каждому идентификатору в каталоге соответствует отдельно сгенерированный звук, параметр seed равен 0.
-- [YAMNet](https://github.com/tensorflow/models/tree/master/research/audioset/yamnet) · [экспорт ONNX от Audio Magic](https://huggingface.co/audiomagic/yamnet-onnx/tree/f25b741c2f0bdc6d7e6db24b5fddda23347dbafd) · [Apache 2.0](licenses/yamnet.txt) · [история преобразования](licenses/yamnet-source.md). Веса не изменены. Для отображения классов составлен сокращённый русский словарь.
+- [YAMNet](https://github.com/tensorflow/models/tree/master/research/audioset/yamnet) · [экспорт ONNX от Audio Magic](https://huggingface.co/audiomagic/yamnet-onnx/tree/f25b741c2f0bdc6d7e6db24b5fddda23347dbafd) · [Apache 2.0](licenses/yamnet.txt) · [история преобразования](licenses/yamnet-source.md). Веса не изменены. Для отображения классов составлен сокращённый русский словарь. Когда модель уверенно распознаёт и общую категорию, и более конкретный звук, студия показывает уточнённую метку.
 - ONNX Runtime Web 1.22.0 · [MIT](licenses/onnxruntime.txt) · [компоненты](licenses/onnx-notices.txt).
 - [Lucide](licenses/lucide.txt), [Onest](licenses/onest.txt), [fflate](licenses/fflate.txt).
 
