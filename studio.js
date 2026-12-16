@@ -51,7 +51,18 @@ const words=s=>norm(s).split(' ').filter(w=>w.length>=3&&!/^(для|звук|м�
 const aliases=[[/дожд|ливен/,'дождь'],[/океан|мор[яе]|вол[н]|прибой/,'волны'],[/переход|вжух|взмах|свуш|пролет|смен[аы] кадр|свайп/,'whoosh'],[/перелист|страниц|шелест бумаг/,'page'],[/набор текст|печат[аьи]|клавиш|клавиатур/,'keyboard'],[/правильн|успе[хш]|верн.+ответ|подтвержд/,'success'],[/неверн|неправильн|ошиб/,'error'],[/кошк|котик|мурлы/,'cat'],[/собак|лай |гавк/,'dog'],[/кост[её]р|огон|пламя/,'fire'],[/птиц|щебет/,'chirp'],[/час[оы]|тикан/,'clock'],[/монет/,'coin'],[/щелч|клик/,'click'],[/шаг|ходьб/,'step'],[/камер|фотоаппар|затвор/,'camera'],[/оповещен|уведомлен/,'notify'],[/магич|волшеб/,'magic'],[/аплодис|оваци/,'applause'],[/звонок/,'bell'],[/будильник|тревог/,'alarm'],[/смешок|сме[хш]/,'laugh'],[/таинств|космос/,'space_hum'],[/пузыр/,'bubble'],[/баса|низк.+бас/,'sub'],[/гроз|грома/,'thunder']];
 const stem=w=>w.replace(/(ениями|ами|ями|ого|ему|ому|ую|ий|ый|ая|ой|ое|ые|ок|ом|ах|ях|ы|а|у|и|я|е|ь|о|ю)$/,'');
 for(const s of sounds){s.terms=words(s.name+' '+s.id+' '+s.k);s.tokens=s.terms.map(stem);s.family=s.id.split('/')[0]}
+const nameTotals=new Map();
+for(const s of sounds)nameTotals.set(s.name,(nameTotals.get(s.name)||0)+1);
+const ideaName=s=>nameTotals.get(s.name)>1?s.name+' №'+(s.i+1):s.name;
+const parseIdea=text=>text.trim().match(/^(.+?), ([0-9]+(?:[.,][0-9]+)?) с\. Характер «([^»]+)»\.?$/);
 function rank(text,list=sorted,lib=false){
+ if(!lib){
+   const choice=parseIdea(text);
+   if(choice){
+    const found=list.find(i=>ideaName(sounds[i])===choice[1]);
+    if(found!==undefined)return [found]
+   }
+ }
  const q=norm(text),terms=words(text),syn=aliases.filter(([r])=>r.test(q)).map(a=>a[1]);
  if(!q)return list;
  return list.map(i=>{
@@ -65,6 +76,7 @@ function rank(text,list=sorted,lib=false){
    }
    for(const a of syn)if(s.family===a||s.terms.includes(a))v+=17;
    if(lib&&norm(groups[s.cat]).includes(q))v+=3;
+   if(s.id==='rooster/crow'&&/петух|кукарек/.test(q))v+=38;
    if(s.id==='camera/shutter'&&/камер|фотоаппар|затвор/.test(q))v+=36;
    if(s.family==='keyboard'&&/клавиатур|клавиш/.test(q))v+=10;
    if(v&&/неверн|неправильн/.test(q)&&s.family==='error')v+=20;
@@ -229,7 +241,13 @@ $('seconds').onchange=()=>seconds(+$('seconds').value||current.d,false);
 $('auto').onchange=()=>seconds($('auto').checked?(sounds[rank($('prompt').value)[0]]||current).d:+$('seconds').value,$('auto').checked);
 $('count').onclick=e=>{if(e.target.tagName!=='BUTTON')return;count=+e.target.textContent;all('#count button').forEach(b=>b.classList.toggle('chosen',b===e.target))};
 function lengthLabel(){$('length').textContent=$('prompt').value.length+' / 160'}
-$('prompt').oninput=()=>{lengthLabel();$('message').hidden=true;if($('auto').checked)seconds((sounds[rank($('prompt').value)[0]]||current).d,true)};
+$('prompt').oninput=()=>{
+ const preset=parseIdea($('prompt').value);
+ if(preset){
+  const k=[...$('style').options].findIndex(o=>o.text===preset[3]);
+  if(k!==-1){$('style').selectedIndex=k;seconds(+preset[2].replace(',','.'),false)}
+ }
+ lengthLabel();$('message').hidden=true;if($('auto').checked)seconds((sounds[rank($('prompt').value)[0]]||current).d,true)};
 function example(i){$('prompt').value=sounds[i].name;lengthLabel();seconds(sounds[i].d,true);$('message').hidden=true}
 all('[data-example]').forEach(b=>b.onclick=()=>example(+b.dataset.example));$('surprise').onclick=()=>example(Math.floor(Math.random()*sounds.length));
 function generate(i){

@@ -7,9 +7,10 @@
 <meta name="description" content="Бесплатная учебная студия AI Future Lab. Создавайте звуковые эффекты, скачивайте WAV и проверяйте звук видео прямо в браузере.">
 <title>Студия звука · AI Future Lab</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <script defer src="assets/icons.js"></script><script defer src="catalog.js"></script><script defer src="assets/fflate.js"></script>
-<script defer src="studio.js"></script><script defer src="analysis.js?v=2"></script>
+<script defer src="studio.js?v=3"></script><script defer src="analysis.js?v=2"></script>
+<script defer src="model/ideas-data.js"></script><script defer src="ideas.js"></script>
 </head>
 <body>
 <header><div class="wrap top">
@@ -24,7 +25,7 @@
 <form id="generator" class="panel">
 <div class="line"><label for="prompt">Описание звука</label><button type="button" class="textbutton" id="surprise"><i data-i="Shuffle"></i>Случайный</button></div>
 <div class="input"><textarea id="prompt" rows="2" maxlength="160" placeholder="Например, шум волн на песчаном пляже">Мягкий переход для смены кадра</textarea><small id="length"></small></div>
-<div class="samples"><button type="button" data-example="592"><i data-i="CloudRain"></i>Дождь</button><button type="button" data-example="465"><i data-i="Wind"></i>Переход</button><button type="button" data-example="607"><i data-i="Sparkles"></i>Магия</button><button type="button" data-example="152"><i data-i="Keyboard"></i>Клавиши</button></div>
+<div class="samples"><button type="button" data-example="592"><i data-i="CloudRain"></i>Дождь</button><button type="button" data-example="465"><i data-i="Wind"></i>Переход</button><button type="button" id="magic" aria-haspopup="dialog"><i data-i="Sparkles"></i>Магия ИИ</button><button type="button" data-example="152"><i data-i="Keyboard"></i>Клавиши</button></div>
 <div class="line duration"><label for="duration">Длительность</label><label class="auto"><input type="checkbox" id="auto" checked>Авто</label><div class="seconds"><input id="seconds" min=".1" max="30" step=".01" type="number" value="0.39" aria-label="Длительность в секундах">с</div></div>
 <input id="duration" type="range" min="0" max="1000" value="100" aria-label="Длительность">
 <div class="line extras"><label for="style">Характер</label><label>Варианты</label></div>
@@ -63,8 +64,21 @@
 <dialog id="info"><div class="line"><h2>Как пользоваться</h2><button class="icon" id="close" aria-label="Закрыть"><i data-i="X"></i></button></div>
 <h3>Создайте звук</h3><p>Напишите «дождь по крыше» или «воздушный переход». Поиск по словам подберёт основу из 922 звуков Earshot. Длительность задаётся ползунком или числом. В режиме «Авто» сохраняется длина исходника.</p>
 <p>Выберите характер и число вариантов. Браузер изменит скорость, окраску и огибающую звука. Если сильно удлинить эффект, услышите повторы. Варианты можно послушать и скачать по отдельности или вместе.</p>
+<h3>Попробуйте «Магию ИИ»</h3><p>Опишите сцену своими словами. Модель RuBERT подберёт тему по смыслу, а студия составит три запроса из доступных звуков. Послушайте идеи, выберите одну или запросите ещё три. Обработка идёт на устройстве. Для обычного поиска модель не требуется.</p>
 <h3>Соберите подборку</h3><p>Нажмите на название в библиотеке для редактирования, на треугольник для прослушивания, на сердце для сохранения исходника в этом браузере. Готовые варианты сохраняйте кнопкой «Скачать WAV».</p>
 <h3>Разберите запись</h3><p>Откройте раздел «Анализ» и выберите файл. Нажмите на таймкод, чтобы услышать фрагмент. Файлы и отчёты не отправляются на сервер. Распознавание событий не расшифровывает речь.</p>
 <h3>О проекте</h3><p>Учебный проект AI Future Lab. Библиотека создана с помощью <a href="https://github.com/Leonxlnx/earshot" target="_blank" rel="noopener">Earshot</a> Леона Лина. Это независимая адаптация. Браузер обрабатывает подготовленные MP3 и экспортирует WAV. <a href="https://github.com/Khanna1909/ai-future-sound-studio#readme" target="_blank" rel="noopener">Источники и лицензии</a></p></dialog>
+<dialog id="ideas" aria-labelledby="ideas-title">
+<div class="line"><h2 id="ideas-title"><i data-i="WandSparkles"></i>Магия ИИ</h2><button class="icon" id="end-ideas" aria-label="Закрыть идеи"><i data-i="X"></i></button></div>
+<form id="ideas-form">
+<label for="scene">Что происходит в кадре?</label>
+<div class="input"><textarea id="scene" maxlength="160" required placeholder="Например, дети нашли волшебную книгу"></textarea></div>
+<div class="samples" id="scenes"><button type="button">За дверью</button><button type="button">Урок</button><button type="button">Магия</button><button type="button">Кофейня</button></div>
+<button class="primary" id="suggest"><i data-i="Sparkles"></i>Предложить 3 идеи</button>
+</form>
+<p id="idea-state" role="status" aria-live="polite"></p>
+<div id="ideas-list"></div>
+<p class="idea-notice">RuBERT подбирает звуки по смыслу. Студия собирает запросы из библиотеки. Текст остаётся в браузере. При первом подборе загрузится около 41 МБ.</p>
+</dialog>
 <div id="toast" role="status" hidden></div>
 </body></html>
